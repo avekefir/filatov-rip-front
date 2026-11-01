@@ -1,0 +1,156 @@
+#root {
+  width: 100%;
+}
+
+.app-container {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: #fff;
+  position: relative;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.content-area {
+  flex: 1;
+  padding-bottom: 60px;
+  width: 100%;
+  overflow-y: auto;
+}
+
+/* --- Нижняя навигация --- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 60px;
+  background-color: #000;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+}
+
+.nav-item {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav-item:hover {
+  color: #CD1D1D;
+}
+
+.nav-item.active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.login-btn {
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* --- Страница Ленты --- */
+.feed-container {
+  position: relative;
+  height: calc(100vh - 60px);
+  width: 100%; 
+  background: #000;
+  overflow: hidden;
+}
+
+.feed-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block; 
+}
+
+.feed-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.feed-info {
+  max-width: 65%;
+}
+
+.feed-info h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+}
+
+.feed-info p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.feed-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.feed-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.feed-fields span {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.likes-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+}
+
+.likes-circle .heart {
+  font-size: 18px;
+}
+
+.next-btn {
+  background: #CD1D1D;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
