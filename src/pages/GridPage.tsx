@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MOCK_STAGES, type DevelopmentStage } from '../modules/mock';
+import { StageCard } from '../components/StageCard';
 
 export const GridPage = () => {
   const [searchInput, setSearchInput] = useState('');
@@ -38,14 +39,7 @@ export const GridPage = () => {
       <div className="row g-2">
         {displayedStages.map(stage => (
           <div className="col-6" key={stage.id}>
-            <div className="card h-100 shadow-sm">
-              <img src={stage.image} className="card-img-top" alt={stage.stageName} style={{ height: '100px', objectFit: 'cover' }} />
-              <div className="card-body p-2">
-                <h6 className="card-title m-0">{stage.stageName}</h6>
-                <small className="text-muted d-block">❤️ {stage.likesCount}</small>
-                <small className="fw-bold">{stage.costPerHour} ₽/ч</small>
-              </div>
-            </div>
+            <StageCard stage={stage} /> 
           </div>
         ))}
       </div>
