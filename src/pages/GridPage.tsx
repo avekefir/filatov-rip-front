@@ -31,7 +31,7 @@ export const GridPage: React.FC = () => {
       }
   };
 
-  const handleLike = async (id: number, currentLikes: number) => {
+  const handleLike = async (id: number) => {
       try {
           // Отправляем лайк (1 - поставить, 0 - убрать, пока ставим всегда 1 для простоты)
           await axios.post(`/api/development_stages/${id}/like`, { value: 1 }, { withCredentials: true });
@@ -76,7 +76,7 @@ export const GridPage: React.FC = () => {
                 {/* КНОПКИ: Видны только авторизованным */}
                 {isAuthenticated && (
                   <div className="d-flex gap-2">
-                    <Button variant="outline-danger" size="sm" onClick={() => handleLike(stage.id, stage.likesCount)}>
+                    <Button variant="outline-danger" size="sm" onClick={() => handleLike(stage.id)}>
                       ❤️ {stage.likesCount || 0}
                     </Button>
                     <Button variant="outline-secondary" size="sm" onClick={() => handleDelete(stage.id)}>Удалить</Button>
