@@ -66,7 +66,7 @@ function App() {
     dispatch(checkAuthAsync());
   }, [dispatch]);
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}> 
       <div className="app-container">
         <main className="content-area">
           <Routes>

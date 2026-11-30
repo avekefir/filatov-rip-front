@@ -54,8 +54,9 @@ export const FeedPage = () => {
   // Функция для правильного отображения путей из MinIO
   const getMediaUrl = (path: string) => {
     if (!path) return '';
-    if (path.startsWith('http')) return path;
-    // ВАЖНО: Замени http://localhost:9000/dev-stages/ на свой реальный URL MinIO
+    // Если это внешняя ссылка (http) или локальный файл (начинается с /), возвращаем как есть
+    if (path.startsWith('http') || path.startsWith('/')) return path;
+    // Иначе это файл из MinIO
     return `http://localhost:9000/dev-stages/${path}`;
   };
 

@@ -9,6 +9,8 @@ export interface DevelopmentStage {
   likesCount: number;
 }
 
+const baseUrl = import.meta.env.BASE_URL; 
+
 export const MOCK_STAGES: DevelopmentStage[] = [
   {
     id: 1,
@@ -16,8 +18,8 @@ export const MOCK_STAGES: DevelopmentStage[] = [
     stageDescription: "Разработка архитектуры ПО и технического задания",
     costPerHour: 1500,
     maxTeamSize: 3,
-    image: "/default-image.jpg",
-    video: "/default-video.mp4",
+    image: `${baseUrl}default-image.jpg`, 
+    video: `${baseUrl}default-video.mp4`, 
     likesCount: 12,
   },
   {
@@ -26,8 +28,8 @@ export const MOCK_STAGES: DevelopmentStage[] = [
     stageDescription: "Написание исходного кода по спринтам",
     costPerHour: 2000,
     maxTeamSize: 5,
-    image: "/default-image.jpg",
-    video: "/default-video.mp4",
+    image: `${baseUrl}default-image.jpg`, 
+    video: `${baseUrl}default-video.mp4`, 
     likesCount: 8,
   },
   {
@@ -36,8 +38,8 @@ export const MOCK_STAGES: DevelopmentStage[] = [
     stageDescription: "Ручное и автоматизированное тестирование модулей",
     costPerHour: 1200,
     maxTeamSize: 2,
-    image: "/default-image.jpg",
-    video: "/default-video.mp4",
+    image: `${baseUrl}default-image.jpg`, 
+    video: `${baseUrl}default-video.mp4`, 
     likesCount: 5,
   },
   {
@@ -46,8 +48,8 @@ export const MOCK_STAGES: DevelopmentStage[] = [
     stageDescription: "Развертывание и сопровождение системы",
     costPerHour: 1800,
     maxTeamSize: 2,
-    image: "/default-image.jpg",
-    video: "/default-video.mp4",
+    image: `${baseUrl}default-image.jpg`, 
+    video: `${baseUrl}default-video.mp4`, 
     likesCount: 3,
   }
 ];

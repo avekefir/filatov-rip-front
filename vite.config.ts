@@ -1,18 +1,44 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  plugins: [react()],
+  base: '/filatov-rip-front/', 
+  plugins: [
+    react(),
+    VitePWA({ 
+      registerType: 'autoUpdate',
+      devOptions: {
+        enabled: true,
+      },
+      manifest: {
+        name: 'Расчет стоимости ПО',
+        short_name: 'DevelopmentStages',
+        description: 'Приложение для просмотра и создания этапов разработки',
+        theme_color: '#000000',
+        background_color: '#ffffff',
+        display: 'standalone',
+        icons: [
+          {
+            src: 'pwa-192x192.jpg', 
+            sizes: '192x192',
+            type: 'image/jpg'
+          },
+          {
+            src: 'pwa-512x512.jpg',
+            sizes: '512x512',
+            type: 'image/jpg'
+          }
+        ]
+      }
+    })
+  ],
   server: {
     proxy: {
-      // Все запросы, начинающиеся с /api, будут перенаправляться на бэкенд
       '/api': {
-        target: 'http://localhost:3000', // Адрес твоего бэкенда
-        changeOrigin: true, // Меняет заголовок Host на адрес таргета (важно для NestJS)[reference:3]
-        secure: false, // Для локальной разработки
-        // Если в NestJS глобальный префикс /api, то rewrite не нужен.
-        // Если бы префикса не было, мы бы использовали:
-        // rewrite: (path) => path.replace(/^\/api/, '')
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true,
+        secure: false,
       }
     }
   }
