@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import fs from 'fs';    
+import path from 'path';
 
 export default defineConfig({
   base: '/filatov-rip-front/', 
@@ -34,6 +36,11 @@ export default defineConfig({
     })
   ],
   server: {
+    host: '0.0.0.0',
+    https: {
+      key: fs.readFileSync(path.resolve(__dirname, 'cert.key')),
+      cert: fs.readFileSync(path.resolve(__dirname, 'cert.crt')),
+    },
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:3000',
