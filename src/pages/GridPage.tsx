@@ -31,16 +31,6 @@ export const GridPage: React.FC = () => {
       }
   };
 
-  const handleLike = async (id: number) => {
-      try {
-          // Отправляем лайк (1 - поставить, 0 - убрать, пока ставим всегда 1 для простоты)
-          await axios.post(`/api/development_stages/${id}/like`, { value: 1 }, { withCredentials: true });
-          dispatch(getStagesList()); // Обновляем список, чтобы увидеть новый счетчик
-      } catch (error) {
-          alert("Ошибка при лайке");
-      }
-  };
-
   return (
     <Container className="mt-3">
       <h2>Плитка этапов</h2>
@@ -64,7 +54,7 @@ export const GridPage: React.FC = () => {
               {/* Если картинки нет (или это мок с битой ссылкой), показываем заглушку */}
               <Card.Img 
                 variant="top" 
-                src={stage.image || 'https://via.placeholder.com/300x200?text=No+Image'} 
+                src={stage.image ? stage.image.replace('http://localhost:9000', '/minio') : 'https://via.placeholder.com/300x200?text=No+Image'} 
                 style={{ height: '200px', objectFit: 'cover' }}
               />
               <Card.Body>
@@ -73,13 +63,17 @@ export const GridPage: React.FC = () => {
                 <Card.Text><strong>Цена:</strong> {stage.costPerHour} ₽/час</Card.Text>
                 <Card.Text><strong>Команда:</strong> до {stage.maxTeamSize} чел.</Card.Text>
                 
-                {/* КНОПКИ: Видны только авторизованным */}
+                <div className="d-flex align-items-center mb-3">
+                  <span style={{ color: 'red', fontSize: '1.2rem', marginRight: '6px' }}>❤️</span>
+                  <span style={{ fontWeight: 'bold' }}>{stage.likesCount || 0}</span>
+                </div>
+
+                {/* КНОПКА УДАЛЕНИЯ: Видна только авторизованным */}
                 {isAuthenticated && (
                   <div className="d-flex gap-2">
-                    <Button variant="outline-danger" size="sm" onClick={() => handleLike(stage.id)}>
-                      ❤️ {stage.likesCount || 0}
+                    <Button variant="outline-secondary" size="sm" onClick={() => handleDelete(stage.id)}>
+                      Удалить
                     </Button>
-                    <Button variant="outline-secondary" size="sm" onClick={() => handleDelete(stage.id)}>Удалить</Button>
                   </div>
                 )}
               </Card.Body>
